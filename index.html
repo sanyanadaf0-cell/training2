@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جمعية ثقافة مهارات التدريب الاحترافي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #c5986e;
+            --dark-gold: #a67c52;
+            --copper: #8e5b3d;
+            --dark-bg: #1a0f0a;
+            --wood-brown: #2c1810;
+            --text-light: #f4e4d4;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(to bottom, var(--wood-brown), var(--dark-bg));
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 100px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 5px rgba(197, 152, 110, 0.5));
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            color: var(--primary-gold);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-gold);
+        }
+
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(26, 15, 10, 0.8), rgba(26, 15, 10, 0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            border-bottom: 3px solid var(--primary-gold);
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, var(--copper), var(--primary-gold));
+            color: var(--dark-bg);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(197, 152, 110, 0.4);
+        }
+
+        .section {
+            padding: 80px 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--copper);
+            margin: 15px auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(44, 24, 16, 0.5);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(197, 152, 110, 0.2);
+            transition: background 0.3s;
+        }
+
+        .feature-card:hover {
+            background: rgba(44, 24, 16, 0.8);
+            border-color: var(--primary-gold);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-gold);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid var(--primary-gold);
+        }
+
+        footer {
+            background: var(--wood-brown);
+            padding: 50px;
+            text-align: center;
+            border-top: 2px solid var(--primary-gold);
+        }
+
+        .footer-logo {
+            height: 180px;
+            margin-bottom: 20px;
+            object-fit: contain;
+        }
+
+        .contact-info {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 20px;
+            }
+            nav ul {
+                margin-top: 20px;
+                gap: 15px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="uploads/WhatsApp Image 2026-06-27 at 9.51.26 AM.jpeg" alt="Logo" class="logo-img">
+            <div class="logo-text">
+                <h1>جمعية ثقافة مهارات التدريب الاحترافي</h1>
+                <small style="color: var(--text-light); opacity: 0.8;">تحت إشراف وزارة الثقافة الأردنية</small>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#about">عن الجمعية</a></li>
+                <li><a href="#fields">مجالاتنا</a></li>
+                <li><a href="#trainers">المدربون</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>نبني المعرفة ونطور المهارات ونصنع أثراً مستداماً</h2>
+        <p>تأهيل وتمكين المدربين والمتدربين في مختلف المجالات المهنية والتقنية والرقمية بالتعاون مع وزارة الثقافة بطريقة احترافية مميزة</p>
+        <a href="#contact" class="cta-button">سجل معنا الآن</a>
+    </section>
+
+    <section id="about" class="section">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: right; margin-right: 0;">عن الجمعية</h2>
+                <p>تعتبر جمعية ثقافة مهارات التدريب الاحترافي منصة رائدة تابعة لوزارة الثقافة، تهدف إلى الارتقاء بمستوى التدريب في المملكة. نحن نؤمن بأن التدريب هو القوة الدافعة للتنمية، ولذلك نسعى لتوفير بيئة تعليمية محفزة تجمع بين الخبرة والابتكار.</p>
+                <br>
+                <p>نعمل على تأهيل نخبة من المدربين المميزين القادرين على نقل المعرفة بأساليب حديثة وجذابة، مما يضمن تحقيق أقصى استفادة للمتدربين في مسيرتهم المهنية والحياتية.</p>
+            </div>
+            <div class="about-image" style="text-align: center;">
+                <img src="uploads/WhatsApp Image 2026-06-27 at 9.51.26 AM.jpeg" alt="Association Logo Big" style="max-height: 400px; width: auto; border: none; box-shadow: none;">
+            </div>
+        </div>
+    </section>
+
+    <section id="fields" class="section" style="background-color: rgba(44, 24, 16, 0.3);">
+        <h2 class="section-title">مجالات التدريب</h2>
+        <div class="features">
+            <div class="feature-card">
+                <h3>المجال المهني</h3>
+                <p>دورات متخصصة في المهن المختلفة لتطوير المهارات العملية المطلوبة في سوق العمل.</p>
+            </div>
+            <div class="feature-card">
+                <h3>المجال التقني</h3>
+                <p>مواكبة أحدث التقنيات والأدوات التقنية التي تساهم في رفع الكفاءة والإنتاجية.</p>
+            </div>
+            <div class="feature-card">
+                <h3>المجال الرقمي</h3>
+                <p>تعزيز المهارات الرقمية والتحول التكنولوجي لمواجهة تحديات العصر الرقمي.</p>
+            </div>
+            <div class="feature-card">
+                <h3>المهارات الحياتية</h3>
+                <p>تطوير الذات، القيادة، والتواصل الفعال لبناء شخصية متكاملة وناجحة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="trainers" class="section">
+        <h2 class="section-title">نخبة المدربين</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">نضم في جمعيتنا نخبة من المدربين المعتمدين والمميزين ذوي الخبرة الواسعة في مجالاتهم، والذين تم اختيارهم بعناية لتقديم محتوى تدريبي ذو جودة عالية.</p>
+        
+        <div class="features">
+            <div class="feature-card" style="border: 2px solid var(--primary-gold);">
+                <h3>برنامج تأهيل المدربين</h3>
+                <p>نقدم برامج متخصصة لتأهيل المدربين الجدد وصقل مهارات المدربين الحاليين وفق أعلى المعايير الدولية.</p>
+                <a href="#" style="color: var(--primary-gold); text-decoration: none; font-weight: bold; margin-top: 15px; display: inline-block;">انضم كمدرب &larr;</a>
+            </div>
+            <div class="feature-card">
+                <h3>ورش عمل تفاعلية</h3>
+                <p>بيئة تعليمية جذابة تعتمد على التطبيق العملي والمشاركة الفعالة بين المدرب والمتدرب.</p>
+            </div>
+            <div class="feature-card">
+                <h3>شهادات معتمدة</h3>
+                <p>توثيق المهارات المكتسبة من خلال شهادات معترف بها تفتح آفاقاً واسعة في المسار المهني.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-form" class="section" style="max-width: 800px; margin: 0 auto;">
+        <h2 class="section-title">تواصل معنا</h2>
+        <form style="background: var(--wood-brown); padding: 40px; border-radius: 15px; border: 1px solid var(--primary-gold);">
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px;">الاسم الكامل</label>
+                <input type="text" style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid var(--primary-gold); background: #3d2519; color: white;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px;">البريد الإلكتروني</label>
+                <input type="email" style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid var(--primary-gold); background: #3d2519; color: white;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px;">نوع الاهتمام</label>
+                <select style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid var(--primary-gold); background: #3d2519; color: white;">
+                    <option>أرغب بالانضمام كمدرب</option>
+                    <option>أرغب بالتسجيل في دورة</option>
+                    <option>استفسار عام</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px;">الرسالة</label>
+                <textarea rows="4" style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid var(--primary-gold); background: #3d2519; color: white;"></textarea>
+            </div>
+            <button type="submit" class="cta-button" style="width: 100%; border: none; cursor: pointer;">إرسال</button>
+        </form>
+    </section>
+
+    <footer id="contact">
+        <img src="uploads/WhatsApp Image 2026-06-27 at 9.51.26 AM.jpeg" alt="Logo" class="footer-logo">
+        <h2 style="color: var(--primary-gold);">جمعية ثقافة مهارات التدريب الاحترافي</h2>
+        <p>وزارة الثقافة - المملكة الأردنية الهاشمية</p>
+        
+        <div class="contact-info">
+            <span>📧 info@ptsca-jo.org</span>
+            <span>📞 +962 7XXXXXXXX</span>
+            <span>📍 عمان، الأردن</span>
+        </div>
+
+        <div style="margin-top: 30px; font-size: 0.9rem; color: #888;">
+            &copy; 2026 جميع الحقوق محفوظة للجمعية
+        </div>
+    </footer>
+
+</body>
+</html>
