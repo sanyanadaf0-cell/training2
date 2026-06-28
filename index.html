@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>جمعية ثقافة مهارات التدريب الاحترافي</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
             --primary-gold: #c5986e;
@@ -27,6 +28,16 @@
             background-color: var(--dark-bg);
             color: var(--text-light);
             line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            animation: fadeIn 1s ease-out forwards;
         }
 
         header {
@@ -49,8 +60,13 @@
 
         .logo-img {
             height: 100px;
-            object-fit: contain;
+            width: auto;
             filter: drop-shadow(0 0 5px rgba(197, 152, 110, 0.5));
+        }
+
+        .logo-svg {
+            height: 100%;
+            fill: var(--primary-gold);
         }
 
         .logo-text h1 {
@@ -95,12 +111,14 @@
             color: var(--primary-gold);
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            animation: fadeIn 1.2s ease-out;
         }
 
         .hero p {
             font-size: 1.4rem;
             max-width: 800px;
             margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-out;
         }
 
         .cta-button {
@@ -168,6 +186,48 @@
             display: block;
         }
 
+        .trainer-card {
+            background: rgba(44, 24, 16, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--primary-gold);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trainer-card::before {
+            content: 'مؤسس';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .trainer-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: var(--wood-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            font-size: 2.5rem;
+        }
+
         .feature-card h3 {
             margin-bottom: 15px;
             color: var(--primary-gold);
@@ -206,8 +266,14 @@
 
         .footer-logo {
             height: 180px;
+            width: auto;
             margin-bottom: 20px;
-            object-fit: contain;
+            display: inline-block;
+        }
+
+        .footer-logo .logo-svg {
+            height: 100%;
+            fill: var(--primary-gold);
         }
 
         .contact-info {
@@ -237,7 +303,12 @@
 
     <header>
         <div class="logo-container">
-            <img src="uploads/WhatsApp Image 2026-06-27 at 9.51.26 AM.jpeg" alt="Logo" class="logo-img">
+            <div class="logo-img">
+                <svg class="logo-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M464 128H272l-64-64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zM256 368c-44.18 0-80-35.82-80-80s35.82-80 80-80 80 35.82 80 80-35.82 80-80 80zm112-80c0 61.86-50.14 112-112 112s-112-50.14-112-112 50.14-112 112-112 112 50.14 112 112z"/>
+                    <path d="M256 224c-35.35 0-64 28.65-64 64s28.65 64 64 64 64-28.65 64-64-28.65-64-64-64zm0 96c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32z"/>
+                </svg>
+            </div>
             <div class="logo-text">
                 <h1>جمعية ثقافة مهارات التدريب الاحترافي</h1>
                 <small style="color: var(--text-light); opacity: 0.8;">تحت إشراف وزارة الثقافة الأردنية</small>
@@ -260,7 +331,7 @@
         <a href="#contact" class="cta-button">سجل معنا الآن</a>
     </section>
 
-    <section id="about" class="section">
+    <section id="about" class="section animate-on-scroll">
         <div class="about-content">
             <div class="about-text">
                 <h2 class="section-title" style="text-align: right; margin-right: 0;">عن الجمعية</h2>
@@ -269,37 +340,68 @@
                 <p>نعمل على تأهيل نخبة من المدربين المميزين القادرين على نقل المعرفة بأساليب حديثة وجذابة، مما يضمن تحقيق أقصى استفادة للمتدربين في مسيرتهم المهنية والحياتية.</p>
             </div>
             <div class="about-image" style="text-align: center;">
-                <img src="uploads/WhatsApp Image 2026-06-27 at 9.51.26 AM.jpeg" alt="Association Logo Big" style="max-height: 400px; width: auto; border: none; box-shadow: none;">
+                <div style="max-height: 400px; width: auto; display: inline-block;">
+                    <svg class="logo-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="height: 300px;">
+                        <path d="M464 128H272l-64-64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zM256 368c-44.18 0-80-35.82-80-80s35.82-80 80-80 80 35.82 80 80-35.82 80-80 80zm112-80c0 61.86-50.14 112-112 112s-112-50.14-112-112 50.14-112 112-112 112 50.14 112 112z"/>
+                        <path d="M256 224c-35.35 0-64 28.65-64 64s28.65 64 64 64 64-28.65 64-64-28.65-64-64-64zm0 96c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32z"/>
+                    </svg>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="fields" class="section" style="background-color: rgba(44, 24, 16, 0.3);">
+    <section id="fields" class="section animate-on-scroll" style="background-color: rgba(44, 24, 16, 0.3);">
         <h2 class="section-title">مجالات التدريب</h2>
         <div class="features">
             <div class="feature-card">
+                <i class="fas fa-tools"></i>
                 <h3>المجال المهني</h3>
                 <p>دورات متخصصة في المهن المختلفة لتطوير المهارات العملية المطلوبة في سوق العمل.</p>
             </div>
             <div class="feature-card">
+                <i class="fas fa-microchip"></i>
                 <h3>المجال التقني</h3>
                 <p>مواكبة أحدث التقنيات والأدوات التقنية التي تساهم في رفع الكفاءة والإنتاجية.</p>
             </div>
             <div class="feature-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>الدورات التقنية الحديثة</h3>
+                <p>برامج متخصصة في البرمجة، الذكاء الاصطناعي، وتحليل البيانات لمواكبة متطلبات المستقبل.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-fingerprint"></i>
                 <h3>المجال الرقمي</h3>
                 <p>تعزيز المهارات الرقمية والتحول التكنولوجي لمواجهة تحديات العصر الرقمي.</p>
             </div>
             <div class="feature-card">
+                <i class="fas fa-users-cog"></i>
                 <h3>المهارات الحياتية</h3>
                 <p>تطوير الذات، القيادة، والتواصل الفعال لبناء شخصية متكاملة وناجحة.</p>
             </div>
         </div>
     </section>
 
-    <section id="trainers" class="section">
-        <h2 class="section-title">نخبة المدربين</h2>
-        <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">نضم في جمعيتنا نخبة من المدربين المعتمدين والمميزين ذوي الخبرة الواسعة في مجالاتهم، والذين تم اختيارهم بعناية لتقديم محتوى تدريبي ذو جودة عالية.</p>
+    <section id="trainers" class="section animate-on-scroll">
+        <h2 class="section-title">مؤسسو الجمعية ونخبة المدربين</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">نضم في جمعيتنا نخبة من المدربين المعتمدين والمميزين ذوي الخبرة الواسعة في مجالاتهم، بقيادة مؤسسي الجمعية الخبراء.</p>
         
+        <div class="features" style="margin-bottom: 50px;">
+            <div class="trainer-card">
+                <div class="trainer-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>الدكتور راضي الشربيني</h3>
+                <p>مؤسس ورئيس الجمعية، خبير في التدريب الاحترافي والتنمية البشرية.</p>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>الأستاذ نعيم غنيم</h3>
+                <p>مؤسس ونائب رئيس الجمعية، متخصص في تطوير المهارات القيادية والمهنية.</p>
+            </div>
+        </div>
+
         <div class="features">
             <div class="feature-card" style="border: 2px solid var(--primary-gold);">
                 <h3>برنامج تأهيل المدربين</h3>
@@ -345,7 +447,12 @@
     </section>
 
     <footer id="contact">
-        <img src="uploads/WhatsApp Image 2026-06-27 at 9.51.26 AM.jpeg" alt="Logo" class="footer-logo">
+        <div class="footer-logo">
+            <svg class="logo-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <path d="M464 128H272l-64-64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zM256 368c-44.18 0-80-35.82-80-80s35.82-80 80-80 80 35.82 80 80-35.82 80-80 80zm112-80c0 61.86-50.14 112-112 112s-112-50.14-112-112 50.14-112 112-112 112 50.14 112 112z"/>
+                <path d="M256 224c-35.35 0-64 28.65-64 64s28.65 64 64 64 64-28.65 64-64-28.65-64-64-64zm0 96c-17.67 0-32-14.33-32-32s14.33-32 32-32 32 14.33 32 32-14.33 32-32 32z"/>
+            </svg>
+        </div>
         <h2 style="color: var(--primary-gold);">جمعية ثقافة مهارات التدريب الاحترافي</h2>
         <p>وزارة الثقافة - المملكة الأردنية الهاشمية</p>
         
@@ -360,5 +467,24 @@
         </div>
     </footer>
 
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.classList.add('animate-on-scroll');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = "0";
+            observer.observe(section);
+        });
+    </script>
 </body>
 </html>
